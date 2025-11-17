@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>New Year Surprise</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",sans-serif}
+  html,body{height:100%}
+  body{
+    background:linear-gradient(270deg,#ff0080,#ff8c00,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff);
+    color:#fff;
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    height:100vh;
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  .page{
+    position:absolute; inset:0;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    text-align:center;padding:20px;
+  }
+  .hidden{display:none}
+
+  /* Common card */
+  .card{
+    background: linear-gradient(135deg,#ff66ff,#6633ff,#00ccff,#33ff99,#ffff66,#ff9933,#ff3366);
+    padding:22px;border-radius:12px;
+    backdrop-filter:blur(6px);
+  }
+  .card input,.card select,.card button{
+    width:220px;margin:8px 0;padding:10px;border-radius:8px;border:none;
+  }
+  /* fixed: removed trailing comma from gradient */
+  .card button{background:linear-gradient(180deg,#62da45,#ff704d,#a63cc7);cursor:pointer;font-weight:700}
+
+  button{cursor:pointer}
+
+  /* ---------- WELCOME (p1) ---------- */
+  #p1{
+    background: linear-gradient(135deg,#ff66ff,#6a5bff,#f16be0,#33ff99,#ffff66,#ff9966,#ff3366), url("data:image/gif;base64,R0lGODlhEAAQAMQAAP///wAAAMzMzP///8zMzP///8zMzP///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAAAgALAAAAAAQABAAAAVVICSOZGmeaKqubOu+cCzPdFADs=");
+    overflow:hidden;
+  }
+  .shape{position:absolute;width:80px;height:80px;opacity:.55;border-radius:18%;animation:float 10s infinite ease-in-out}
+  .shape:nth-child(1){background:linear-gradient(45deg,#ff0080,#ff8c00);top:10%;left:15%;animation-delay:0s}
+  .shape:nth-child(2){background:linear-gradient(45deg,#00ffcc,#0077ff);top:70%;left:25%;animation-delay:2s}
+  .shape:nth-child(3){background:linear-gradient(45deg,#ffff00,#ff00ff);top:40%;left:75%;animation-delay:4s}
+  .shape:nth-child(4){background:linear-gradient(45deg,#ff4500,#1e90ff);top:80%;left:80%;animation-delay:1s}
+  .shape:nth-child(5){background:linear-gradient(45deg,#00ff00,#00ffff);top:30%;left:5%;animation-delay:3s}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-40px) rotate(180deg)}}
+
+  #welcomeLetters{font-size:80px;font-weight:900;display:flex;gap:10px;animation:glow 2s infinite alternate;text-shadow:0 0 10px #fff}
+  @keyframes glow{from{text-shadow:0 0 10px #fff,0 0 20px #00ffff}to{text-shadow:0 0 20px #ff00ff,0 0 40px #ff1493}}
+  #welcomeLetters span{display:inline-block;animation:swing 2s ease-in-out infinite alternate;transform-origin:top center}
+  @keyframes swing{0%{transform:rotate(-15deg)}50%{transform:rotate(15deg)}100%{transform:rotate(-15deg)}}
+
+  /* ---------- COUNTDOWN (p4) - isolated styles ---------- */
+  #p4{
+    /* unique background for countdown */
+    background: linear-gradient(135deg, red, orange, yellow, green, cyan, blue, purple);
+    overflow:hidden;
+    isolation:isolate; /* ensure blending doesn't leak */
+  }
+
+  /* large blurred spinning gradient layers that belong only to #p4 */
+  #p4 .bg-layer{
+    position:absolute; inset:-120px;
+    filter:blur(80px); opacity:0.28;
+    background:conic-gradient(from 90deg,#ff0080,#ff8c00,#00ffcc,#0077ff,#ff00ff,#ff0080);
+    animation:spinGradient 12s linear infinite;
+    pointer-events:none;
+    z-index:0;
+  }
+  #p4 .bg-layer.reverse{animation-direction:reverse;opacity:0.18;z-index:0}
+
+  @keyframes spinGradient{0%{transform:rotate(0deg) scale(1.2)}100%{transform:rotate(360deg) scale(1.2)}}
+
+  /* floating circular glows on p4 */
+  #p4 .circle{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle, rgba(244, 247, 246, 0.45), transparent);
+    animation:moveCircle 8s ease-in-out infinite;
+    z-index:1; pointer-events:none;
+  }
+  #p4 .circle.c1{width:200px;height:200px;top:10%;left:20%;animation-delay:0s}
+  #p4 .circle.c2{width:150px;height:150px;top:60%;left:70%;animation-delay:2s}
+  #p4 .circle.c3{width:120px;height:120px;top:80%;left:10%;animation-delay:4s}
+  #p4 .circle.c4{width:320px;height:320px;top:10%;left:20%;animation-delay:4s}
+  #p4 .circle.c5{width:450px;height:450px;top:60%;left:70%;animation-delay:4s}
+  #p4 .circle.c6{width:200px;height:200px;top:80%;left:10%;animation-delay:4s}
+  /* fixed: keyframe percentages corrected (was "100%,100%") */
+  @keyframes moveCircle{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
+
+  #countText{font-size:110px;z-index:2;position:relative;letter-spacing:6px}
+
+  /* ---------- SURPRISE (p5) - isolated celebration effects ---------- */
+  /* p5 has its entire animated decoration scoped to #p5 (no global pseudo elements) */
+  #p5{
+    position:relative;
+    background: linear-gradient(135deg, red, orange, yellow, green, cyan, blue, purple);
+    overflow:hidden;
+    isolation:isolate;
+  }
+
+  /* golden rotating glow layer (ONLY for p5) */
+  #p5 .glow{
+    position:absolute; inset:-120px; filter:blur(90px);
+    background:conic-gradient(from 0deg, gold, #ff69b4, #00ffff, #ff9900, gold);
+    opacity:0.45; animation:rotateGlow 7.5s linear infinite; z-index:0; pointer-events:none;
+  }
+  @keyframes rotateGlow{0%{transform:rotate(0deg) scale(1.2)}100%{transform:rotate(360deg) scale(1.2)}}
+
+  /* sparkles appended into a container inside p5 so easy to remove */
+  #p5 .sparkle{
+    position:absolute;
+    width:10px;height:10px;border-radius:50%;
+    background:radial-gradient(circle, rgba(82, 123, 177, 0.95), rgba(202, 39, 67, 0.2));
+    background: linear-gradient(135deg,#aaaace,#16213e,#86addd,#3282b8,#bbe1fa,#ca1515,#d9d9d9);
+
+    pointer-events:none; z-index:3;
+    animation:sparkMove linear forwards;
+  }
+  @keyframes sparkMove{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-90vh) scale(.4);opacity:0}}
+
+  /* Surprising text */
+  #surpriseWord{
+    z-index:4; position:relative;
+    font-size:72px;font-weight:800;color:#fff6c9;
+    text-shadow:0 0 18px gold,0 0 40px #a84577,#aaaace,#16213e;
+    animation:pop 1.2s ease-in-out infinite alternate;
+  }
+  @keyframes pop{from{transform:scale(1)}to{transform:scale(1.06)}}
+
+  /* final page */
+  #p6{background:linear-gradient(180deg,#8d1d5a,#a8dab2);overflow:hidden}
+  #finalText{font-size:40px;color:#ffd1ff}
+  #usernameShow{font-size:28px;color:#dbe0d0}
+
+  /* small utility */
+  .centered {z-index:2}
+
+  /* gradient movement animation for body */
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1 (Welcome) -->
+  <div id="p1" class="page">
+    <div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div>
+
+    <div id="welcomeLetters" class="centered">
+      <span style="color:#FF00FF">W</span>
+      <span style="color:#0000FF">E</span>
+      <span style="color:#FF4500">L</span>
+      <span style="color:#00FF00">C</span>
+      <span style="color:#8000FF">O</span>
+      <span style="color:#00BFFF">M</span>
+      <span style="color:#FF0000">E</span>
+    </div>
+    <p style="margin-top:18px" class="centered"></p>
+  </div>
+
+  <!-- PAGE 2 -->
+<div id="p2" class="page hidden">
+  <div class="card">
+    <h2>Login</h2>
+    <input type="text" style="display:none">
+    <input type="password" style="display:none">
+    <input id="userInput" autocomplete="off" placeholder="Enter Your Sweet Name"><br>
+    <input id="dobInput" type="date" autocomplete="off"><br>
+    <input id="ageInput" type="number" autocomplete="off" placeholder="Age" readonly><br>
+    <input id="passInput" type="password" autocomplete="new-password" placeholder="Password (8 chars)" onpaste="return false"><br>
+    <select id="genSelect">
+      <option value="">Select Gender</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select><br>
+    <button id="logButton">Next</button>
+  </div>
+</div>
+
+  <!-- PAGE 4 (Countdown) -->
+  <div id="p4" class="page hidden">
+    <!-- p4 only: two blurred gradient layers inside dedicated elements -->
+    <div class="bg-layer"></div>
+    <div class="bg-layer reverse"></div>
+
+    <!-- floating circles (p4-specific) -->
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+    <div class="circle c4"></div>
+    <div class="circle c5"></div>
+    <div class="circle c6"></div>
+
+    <div id="countText" class="centered">3</div>
+  </div>
+
+  <!-- PAGE 5 (Surprise) -->
+  <div id="p5" class="page hidden">
+    <!-- p5-specific glow layer (scoped) -->
+    <div class="glow"></div>
+
+    <!-- sparkle container (we'll append sparkles inside this div) -->
+    <div id="sparkleContainer" aria-hidden="true"></div>
+
+    <div id="surpriseWord" class="centered">🎉 SURPRISE 🎉</div>
+  </div>
+
+  <!-- PAGE 6 (Final) -->
+  <div id="p6" class="page hidden">
+    <div id="finalText" class="centered">🎊 Happy New Year 2026 🎊</div>
+    <div id="usernameShow" class="centered"></div>
+  </div>
+  
+
+  <!-- PAGE 7 -->
+  <div id="p7" class="page hidden">
+    <h2>Ready? Pick your team! 😄</h2><br>
+    <button id="studentBtn">Student</button>
+    <button id="teacherBtn">Teacher</button>
+    <div id="studentMsg" class="hidden"></div>
+    <div id="teacherMsg" class="hidden"></div>
+  </div>
+
+  <audio id="fireSound" src="https://cdn.pixabay.com/download/audio/2023/04/10/audio_64b27adbcf.mp3?filename=fireworks-143695.mp3"></audio>
+
+<script>
+  // quick DOM references
+  const p1 = document.getElementById('p1');
+  const p2 = document.getElementById('p2');
+  const p4 = document.getElementById('p4');
+  const p5 = document.getElementById('p5');
+  const p6 = document.getElementById('p6');
+  const p7 = document.getElementById('p7');
+
+  const userInput = document.getElementById('userInput');
+  const dobInput = document.getElementById('dobInput');
+  const ageInput = document.getElementById('ageInput');
+  const passInput = document.getElementById('passInput');
+  const genSelect = document.getElementById('genSelect');
+
+  const logButton = document.getElementById('logButton');
+  const countText = document.getElementById('countText');
+  const sparkleContainer = document.getElementById('sparkleContainer');
+  const fireSound = document.getElementById('fireSound');
+
+  const studentBtn = document.getElementById('studentBtn');
+  const teacherBtn = document.getElementById('teacherBtn');
+  const studentMsg = document.getElementById('studentMsg');
+  const teacherMsg = document.getElementById('teacherMsg');
+
+  // welcome -> login
+  p1.addEventListener('click', ()=> {
+    p1.classList.add('hidden'); p2.classList.remove('hidden');
+  });
+
+  // age calc
+  dobInput.addEventListener('change', ()=> {
+    if(!dobInput.value) return;
+    const dob = new Date(dobInput.value);
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if(m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+    ageInput.value = age;
+  });
+
+  // speech helper
+  function speak(txt){ try{
+    if('speechSynthesis' in window){
+      const u = new SpeechSynthesisUtterance(txt);
+      u.pitch = 1.15; u.rate = 1.02;
+      speechSynthesis.speak(u);
+    }
+  }catch(e){ /* ignore if not supported */ } }
+
+  // sparkle creation (returns array of created nodes)
+  function createSparkles(n = 30){
+    const nodes = [];
+    for(let i=0;i<n;i++){
+      const el = document.createElement('div');
+      el.className = 'sparkle';
+      // random start position (near bottom so they float up)
+      el.style.left = (10 + Math.random()*80) + '%';
+      el.style.top = (80 + Math.random()*10) + '%';
+      el.style.width = (6 + Math.random()*12) + 'px';
+      el.style.height = el.style.width;
+      el.style.animationDuration = (2.2 + Math.random()*2.4) + 's';
+      el.style.background = `radial-gradient(circle, rgba(255,255,${120+Math.floor(Math.random()*135)},1), rgba(255,255,255,0.15))`;
+      sparkleContainer.appendChild(el);
+      nodes.push(el);
+    }
+    return nodes;
+  }
+
+  // cleanup sparkles
+  function clearSparkles(){
+    while(sparkleContainer.firstChild) sparkleContainer.removeChild(sparkleContainer.firstChild);
+  }
+
+  // login click -> countdown
+  let username = '';
+  logButton.addEventListener('click', ()=> {
+    if(!userInput.value || !dobInput.value || !ageInput.value || !passInput.value || !genSelect.value){
+      alert('Fill all boxes'); return;
+    }
+    if(!/^[A-Za-z0-9]{8}$/.test(passInput.value)){
+      alert('Password must be 8 characters (letters/numbers only)'); return;
+    }
+
+    username = userInput.value;
+
+    // show countdown page (p4) and ensure p5 is clean/hidden
+    p2.classList.add('hidden');
+    p5.classList.add('hidden');
+    clearSparkles();
+    p4.classList.remove('hidden');
+
+    let count = 3; // start at 3
+    countText.innerText = count;
+    const Timer = setInterval(()=>{
+      count--;
+      countText.innerText = count > 0 ? count : 0;
+      if(count < 0){
+        clearInterval(Timer);
+        // hide countdown, show surprise
+        p4.classList.add('hidden');
+        p5.classList.remove('hidden');
+
+        // create sparkles inside p5 only (scoped), remove after
+        const created = createSparkles(40);
+
+        // speak & final flow
+        setTimeout(()=> speak('Surprise!'), 500);
+
+        // show final after a short moment
+        setTimeout(()=>{
+          // remove sparkles first to avoid them showing on final page
+          clearSparkles();
+          p5.classList.add('hidden');
+          p6.classList.remove('hidden');
+          document.getElementById('usernameShow').innerText = '🎉 ' + username + ' 🎉';
+          try{ fireSound.currentTime = 0; fireSound.play(); }catch(e){}
+          speak(`Cheers to a fantastic! Happy New Year 2026 ${username}!`);
+
+          // then move to choose page
+          setTimeout(()=>{
+            p6.classList.add('hidden');
+            p7.classList.remove('hidden');
+          }, 4500);
+        }, 3800);
+      }
+    }, 900);
+  });
+
+  // student/teacher buttons
+  studentBtn.addEventListener('click', ()=>{
+    studentBtn.disabled = true; teacherBtn.disabled = true;
+    studentMsg.classList.remove('hidden'); teacherMsg.classList.add('hidden');
+    const text = `✨📚💖Happy New Year, my lovely students! 🌟
+May this year bring you giggles, good marks, bright ideas, and many sweet memories! Keep dreaming big, studying smart, and spreading kindness everywhere you go. Believe in yourself — you are all little stars getting ready to shine even brighter ✨📚💖
+Let’s learn together, laugh together, and make this year super amazing! 🎉🤗 🌟`;
+    studentMsg.textContent = text; speak(text);
+  });
+
+  teacherBtn.addEventListener('click', ()=>{
+    studentBtn.disabled = true; teacherBtn.disabled = true;
+    teacherMsg.classList.remove('hidden'); studentMsg.classList.add('hidden');
+    const t = `✨Happy New Year to our wonderful teachers! 🎉❤️
+Thank you for filling our days with knowledge, patience, and warm smiles. You teach us not just lessons, but love, discipline, and confidence too. We are lucky to have you like shining lights in our life ✨🌼
+May this year bring you peaceful mornings, joyful classes, and lots of appreciation. You deserve all the happiness in the world! 💕🌟📚 🎉❤️`;
+    teacherMsg.textContent = t; speak(t);
+  });
+
+  // ensure pages start in correct state
+  // (p1 visible; others hidden)
+  p1.classList.remove('hidden');
+  p2.classList.add('hidden'); p4.classList.add('hidden'); p5.classList.add('hidden'); p6.classList.add('hidden'); p7.classList.add('hidden');
+</script>
+</body>
+</html>
